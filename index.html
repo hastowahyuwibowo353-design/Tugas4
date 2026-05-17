@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta namae="viewport" content="width=device-width, initial-scale=1.0"/>
+  <titlea>Jolt Landing Page</title>
+a
+  <link arela="preconnect" href="https://fonts.googleapis.com">
+  <liank rel="preaconnect" href="https://fonts.gstatic.coam" crossorigin>
+  <link href="hattps://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:#e9e9e9;
+      color:#111;
+    }
+
+    .container{
+      width:95%;
+      max-width:1200px;
+      margin:auto;
+      background:#fff;
+    }
+
+    /* NAVBAR */
+    header{
+      position:relative;
+      height:90vh;
+      background:url('baju.jpeg') center/cover;
+      color:#fff;
+    }
+
+    nav{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:25px 40px;
+    }
+
+    .logo{
+      font-size:28px;
+      font-weight:700;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:25px;
+      list-style:none;
+    }
+
+    .nav-links a{
+      text-decoration:none;
+      color:#fff;
+      font-size:14px;
+    }
+
+    .hero{
+      position:absolute;
+      top:50%;
+      left:50%;
+      transform:translate(-50%,-50%);
+      text-align:center;
+      width:80%;
+    }
+
+    .hero h1{
+      font-size:65px;
+      font-weight:700;
+      margin-bottom:15px;
+    }
+
+    .hero p{
+      max-width:700px;
+      margin:auto;
+      font-size:15px;
+      line-height:1.8;
+      margin-bottom:35px;
+    }
+
+    .btn{
+      padding:14px 35px;
+      border:none;
+      border-radius:40px;
+      background:#fff;
+      cursor:pointer;
+      font-weight:600;
+    }
+
+    /* SECTION TITLE */
+    .section-title{
+      text-align:center;
+      padding:70px 20px 40px;
+    }
+
+    .section-title h2{
+      font-size:40px;
+      margin-bottom:10px;
+    }
+
+    .section-title p{
+      color:#666;
+      font-size:14px;
+    }
+
+    /* PRODUCTS */
+    .products{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+      gap:25px;
+      padding:0 40px 60px;
+    }
+
+    .card{
+      background:#f7f7f7;
+      border-radius:18px;
+      overflow:hidden;
+      transition:0.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-8px);
+    }
+
+    .card img{
+      width:100%;
+      height:280px;
+      object-fit:cover;
+    }
+
+    .card-content{
+      padding:18px;
+    }
+
+    .card-content h3{
+      font-size:18px;
+      margin-bottom:8px;
+    }
+
+    .card-content p{
+      color:#666;
+      font-size:14px;
+      margin-bottom:10px;
+    }
+
+    .price{
+      font-weight:700;
+      font-size:18px;
+    }
+
+    /* PROMO */
+    .promo{
+      display:grid;
+      grid-template-columns:1.3fr 1fr;
+      gap:40px;
+      padding:60px 40px;
+      align-items:center;
+    }
+
+    .promo img{
+      width:100%;
+      border-radius:20px;
+      height:450px;
+      object-fit:cover;
+    }
+
+    .promo-text h2{
+      font-size:50px;
+      line-height:1.2;
+      margin-bottom:20px;
+    }
+
+    .promo-text p{
+      color:#555;
+      line-height:1.8;
+      margin-bottom:25px;
+    }
+
+    .promo-text h1{
+      font-size:80px;
+      margin-bottom:20px;
+    }
+
+    .dark-btn{
+      background:#111;
+      color:#fff;
+    }
+
+    /* COLLECTION */
+    .collections{
+      padding:20px 40px 80px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:25px;
+    }
+
+    .collection-box{
+      position:relative;
+      overflow:hidden;
+      border-radius:20px;
+      height:400px;
+    }
+
+    .collection-box img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:0.5s;
+    }
+
+    .collection-box:hover img{
+      transform:scale(1.08);
+    }
+
+    .overlay{
+      position:absolute;
+      inset:0;
+      background:rgba(0,0,0,0.35);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex-direction:column;
+      color:#fff;
+      text-align:center;
+    }
+
+    .overlay h3{
+      font-size:35px;
+      margin-bottom:10px;
+    }
+
+    .overlay button{
+      padding:12px 30px;
+      border:none;
+      border-radius:30px;
+      margin-top:15px;
+      cursor:pointer;
+      font-weight:600;
+    }
+
+    /* NEWSLETTER */
+    .newsletter{
+      background:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1400&auto=format&fit=crop') center/cover;
+      padding:100px 20px;
+      text-align:center;
+      color:#fff;
+    }
+
+    .newsletter h2{
+      font-size:45px;
+      margin-bottom:15px;
+    }
+
+    .newsletter p{
+      margin-bottom:30px;
+    }
+
+    .newsletter form{
+      display:flex;
+      justify-content:center;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .newsletter input{
+      padding:15px 20px;
+      width:320px;
+      border:none;
+      border-radius:30px;
+      outline:none;
+    }
+
+    .newsletter button{
+      padding:15px 30px;
+      border:none;
+      border-radius:30px;
+      background:#fff;
+      font-weight:600;
+      cursor:pointer;
+    }
+
+    /* FOOTER */
+    footer{
+      background:#111;
+      color:#fff;
+      padding:60px 40px 30px;
+    }
+
+    .footer-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:40px;
+    }
+
+    .footer-grid h3{
+      margin-bottom:18px;
+    }
+
+    .footer-grid ul{
+      list-style:none;
+    }
+
+    .footer-grid li{
+      margin-bottom:12px;
+      color:#aaa;
+      font-size:14px;
+    }
+
+    .bottom-footer{
+      text-align:center;
+      margin-top:50px;
+      padding-top:20px;
+      border-top:1px solid #333;
+      color:#aaa;
+      font-size:14px;
+    }
+
+    @media(max-width:768px){
+
+      .hero h1{
+        font-size:42px;
+      }
+
+      .promo{
+        grid-template-columns:1fr;
+      }
+
+      nav{
+        flex-direction:column;
+        gap:20px;
+      }
+
+      .nav-links{
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <header>
+    <nav>
+      <div class="logo">Jolt</div>
+
+      <ul class="nav-links">
+        <li><a href="#">Categories</a></li>
+        <li><a href="#">Collections</a></li>
+        <li><a href="#">Store</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero">
+      <h1>Jolt Sport Project</h1>
+      <p>
+        Introducing our latest collection designed for outdoor enthusiasts.
+        Discover premium fashion, accessories, and lifestyle products.
+      </p>
+
+      <button class="btn">Shop Now</button>
+    </div>
+  </header>
+
+  <!-- PRODUCTS -->
+  <div class="section-title">
+    <h2>New Arrivals</h2>
+    <p>Our newest collection built for your modern lifestyle.</p>
+  </div>
+
+  <section class="products">
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?q=80&w=1200&auto=format&fit=crop">
+      <div class="card-content">
+        <h3>Winter Jacket</h3>
+        <p>Premium outdoor wear</p>
+        <div class="price">$120</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1200&auto=format&fit=crop">
+      <div class="card-content">
+        <h3>Sport Shoes</h3>
+        <p>Comfortable & stylish</p>
+        <div class="price">$90</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?q=80&w=1200&auto=format&fit=crop">
+      <div class="card-content">
+        <h3>Backpack</h3>
+        <p>Travel collection</p>
+        <div class="price">$55</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=1200&auto=format&fit=crop">
+      <div class="card-content">
+        <h3>Black Hoodie</h3>
+        <p>Minimalist fashion</p>
+        <div class="price">$75</div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- PROMO -->
+  <section class="promo">
+
+    <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?q=80&w=1200&auto=format&fit=crop">
+
+    <div class="promo-text">
+      <h2>Find Your Perfect Look at Jolt</h2>
+
+      <p>
+        Welcome to our newest outlet in Tokyo. Explore the latest trends
+        and discover premium quality fashion products.
+      </p>
+
+      <h1>50%</h1>
+
+      <button class="btn dark-btn">See On Map</button>
+    </div>
+
+  </section>
+
+  <!-- COLLECTIONS -->
+  <div class="section-title">
+    <h2>Featured Collections</h2>
+    <p>Mix and match your favorite fashion style.</p>
+  </div>
+
+  <section class="collections">
+
+    <div class="collection-box">
+      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1200&auto=format&fit=crop">
+      <div class="overlay">
+        <h3>Footwear</h3>
+        <button>Discover</button>
+      </div>
+    </div>
+
+    <div class="collection-box">
+      <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1200&auto=format&fit=crop">
+      <div class="overlay">
+        <h3>Jackets</h3>
+        <button>Discover</button>
+      </div>
+    </div>
+
+    <div class="collection-box">
+      <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=1200&auto=format&fit=crop">
+      <div class="overlay">
+        <h3>Accessories</h3>
+        <button>Discover</button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter">
+
+    <h2>Sign Up to Our Newsletter</h2>
+
+    <p>
+      Get the latest beauty secrets, fashion trends, and exclusive updates.
+    </p>
+
+    <form>
+      <input type="email" placeholder="Your Email">
+      <button type="submit">Submit</button>
+    </form>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+
+    <div class="footer-grid">
+
+      <div>
+        <h3>Jolt</h3>
+        <p style="color:#aaa; line-height:1.8;">
+          Experience the great outdoor lifestyle with premium fashion products.
+        </p>
+      </div>
+
+      <div>
+        <h3>Categories</h3>
+        <ul>
+          <li>Jackets</li>
+          <li>Shirts</li>
+          <li>Footwear</li>
+          <li>Bags</li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Customer Care</h3>
+        <ul>
+          <li>Shipping</li>
+          <li>FAQ</li>
+          <li>Return & Exchange</li>
+          <li>Store</li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Company</h3>
+        <ul>
+          <li>Privacy</li>
+          <li>Terms</li>
+          <li>About</li>
+          <li>Support</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="bottom-footer">
+      © 2026 Jolt Studio — All Rights Reserved
+    </div>
+
+  </footer>
+
+</div>
+
+</body>
+</html>
